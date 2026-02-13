@@ -1,0 +1,17 @@
+{
+    "name": "remotion-juge-malgache",
+    "version": "1.0.0",
+    "description": "Short dynamique sur le juge en droit malgache",
+    "scripts": {
+        "start": "remotion studio",
+        "build": "remotion render JugeMalgache out/video.mp4",
+        "upgrade": "remotion upgrade"
+    },
+    "dependencies": {
+        "remotion": "4.0.0",
+        "react": "18.0.0",
+        "react-dom": "18.0.0",
+        "@types/react": "18.0.0",
+        "typescript": "5.0.0"
+    }
+}

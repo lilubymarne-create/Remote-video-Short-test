@@ -1,0 +1,32 @@
+name: Rendu Juge Malgache
+on: workflow_dispatch
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Installer les dépendances système (FFmpeg & Chrome)
+        uses: browser-actions/setup-chrome@latest
+      
+      - name: Installer FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Installer les dépendances Node
+        run: npm install
+
+      - name: Rendu de la vidéo
+        run: npx remotion render JugeMalgache out/video.mp4 --gl=angle
+
+      - name: Sauvegarder la vidéo (Artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-juge-malgache
+          path: out/video.mp4
